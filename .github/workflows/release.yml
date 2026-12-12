@@ -35,7 +35,7 @@ concurrency:
 jobs:
   release-proposal:
     name: Update release proposal
-    if: github.event_name == 'push'
+    if: github.repository == 'morluto/rea' && (github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -148,7 +148,7 @@ jobs:
 
   release-please:
     name: Release Please
-    if: github.event_name == 'workflow_dispatch'
+    if: github.repository == 'morluto/rea' && (github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -378,7 +378,7 @@ jobs:
   publish:
     name: Publish to npm
     needs: authorize-npm
-    if: ${{ always() && !cancelled() && needs.authorize-npm.result == 'success' }}
+    if: github.repository == 'morluto/rea' && (always() && !cancelled() && needs.authorize-npm.result == 'success')
     runs-on: ubuntu-latest
     env:
       TURBO_TOKEN: ""
@@ -449,7 +449,7 @@ jobs:
   tag-release:
     name: Create qualified GitHub release
     needs: verify-npm
-    if: ${{ always() && !cancelled() && needs.verify-npm.result == 'success' }}
+    if: github.repository == 'morluto/rea' && (always() && !cancelled() && needs.verify-npm.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -517,7 +517,7 @@ jobs:
       TURBO_TOKEN: ""
       TURBO_CACHE: local:rw
     needs: tag-release
-    if: ${{ always() && !cancelled() && needs.tag-release.result == 'success' }}
+    if: github.repository == 'morluto/rea' && (always() && !cancelled() && needs.tag-release.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
